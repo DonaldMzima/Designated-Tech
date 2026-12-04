@@ -1,0 +1,2 @@
+import {siteUrl} from '@/lib/metadata';
+import type {MetadataRoute} from 'next';export default function robots():MetadataRoute.Robots{const url=siteUrl;return {rules:{userAgent:'*',allow:'/'},...(url?{sitemap:`${url}/sitemap.xml`}:{})}}

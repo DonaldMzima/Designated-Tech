@@ -1,0 +1,2 @@
+import {pageMetadata} from '@/lib/metadata';
+import {Support,PageHeading} from '@/components/Sections';export const metadata=pageMetadata('Request a quote','Prepare a quotation request for Designated Tech services or products.','/request-quote');export default async function Page({searchParams}:{searchParams:Promise<{service?:string|string[]}>}){const {service}=await searchParams;return <><PageHeading title="Request a quote"/><Support quote selected={typeof service==='string'?service:''}/></>}

@@ -1,0 +1,3 @@
+import {getPublishedProducts} from '@/data/products';
+import {siteUrl} from '@/lib/metadata';
+import type {MetadataRoute} from 'next';import {services,navigation} from '@/data/company';export default function sitemap():MetadataRoute.Sitemap{const url=siteUrl;if(!url)return [];return [...navigation.map(([,href])=>href),'/request-quote',...services.map(s=>`/services/${s.slug}`),...getPublishedProducts().map(p=>`/products/${p.slug}`)].map(path=>({url:`${url}${path}`}))}
